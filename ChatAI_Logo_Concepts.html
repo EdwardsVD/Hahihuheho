@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chat AI — Logo Concepts</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Syne:wght@700;800&family=DM+Sans:wght@300;400;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #080a10;
+    font-family: 'DM Sans', sans-serif;
+    color: #e0e4f0;
+    min-height: 100vh;
+    padding: 40px 16px 80px;
+  }
+
+  h1 {
+    text-align: center;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #555a6e;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    margin-bottom: 48px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .card {
+    background: #0f1119;
+    border: 1px solid #1e2333;
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color .25s, transform .2s;
+    position: relative;
+  }
+  .card:hover { border-color: #4f8eff; transform: translateY(-3px); }
+  .card.selected { border-color: #4f8eff; box-shadow: 0 0 0 3px rgba(79,142,255,.15); }
+
+  .card-preview {
+    height: 200px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+
+  .card-label {
+    padding: 14px 18px;
+    border-top: 1px solid #1a1e2c;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .card-name { font-size: 13px; font-weight: 600; color: #9aa3c0; }
+  .card-pick {
+    font-size: 11px; font-weight: 600; color: #4f8eff;
+    background: rgba(79,142,255,.1); border: 1px solid rgba(79,142,255,.25);
+    border-radius: 6px; padding: 3px 9px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; transition: .15s;
+  }
+  .card-pick:hover { background: rgba(79,142,255,.2); }
+
+  /* ───── LOGO 1 — SPARK MARK ───── */
+  .l1-wrap {
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+  }
+  .l1-icon {
+    width: 64px; height: 64px;
+    background: linear-gradient(135deg, #4f8eff 0%, #a855f7 100%);
+    border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; line-height: 1;
+    box-shadow: 0 8px 32px rgba(79,142,255,.4), 0 0 0 1px rgba(255,255,255,.06);
+    animation: floatA 3s ease-in-out infinite;
+    position: relative;
+  }
+  .l1-icon::before {
+    content: '';
+    position: absolute; inset: -2px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #4f8eff, #a855f7, #4f8eff);
+    z-index: -1; opacity: .5;
+    animation: rotateBorder 4s linear infinite;
+    filter: blur(4px);
+  }
+  @keyframes floatA { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+  @keyframes rotateBorder { from{filter:blur(4px) hue-rotate(0deg)} to{filter:blur(4px) hue-rotate(360deg)} }
+  .l1-text {
+    font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800;
+    letter-spacing: -.5px; color: #fff;
+    display: flex; align-items: baseline; gap: 2px;
+  }
+  .l1-dot { color: #4f8eff; }
+  .l1-sub { font-family: 'DM Sans'; font-size: 11px; font-weight: 500; color: #4f6ab0; letter-spacing: .12em; text-transform: uppercase; }
+
+  /* ───── LOGO 2 — WORDMARK SLASH ───── */
+  .l2-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .l2-main {
+    font-family: 'Syne', sans-serif; font-size: 36px; font-weight: 800;
+    letter-spacing: -1.5px; line-height: 1;
+    background: linear-gradient(110deg, #fff 30%, #a0b4ff 70%, #c084fc 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    position: relative;
+  }
+  .l2-slash {
+    font-family: 'Syne', sans-serif; font-size: 36px; font-weight: 800;
+    color: #4f8eff; margin: 0 2px;
+    -webkit-text-fill-color: #4f8eff;
+  }
+  .l2-badge {
+    font-size: 9.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    color: #4f8eff; background: rgba(79,142,255,.1);
+    border: 1px solid rgba(79,142,255,.25); border-radius: 4px; padding: 2px 7px;
+  }
+
+  /* ───── LOGO 3 — HEXAGON CIRCUIT ───── */
+  .l3-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .l3-hex-wrap { position: relative; width: 68px; height: 68px; }
+  .l3-hex {
+    width: 68px; height: 68px;
+    animation: spinSlow 12s linear infinite;
+  }
+  .l3-spark {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; animation: pulseSpark 2.5s ease-in-out infinite;
+  }
+  @keyframes spinSlow { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+  @keyframes pulseSpark { 0%,100%{opacity:.8;transform:scale(.95)} 50%{opacity:1;transform:scale(1.05)} }
+  .l3-text {
+    font-family: 'Rajdhani', sans-serif; font-size: 26px; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase; color: #fff;
+  }
+  .l3-ai { color: #4f8eff; }
+
+  /* ───── LOGO 4 — ORBITAL ───── */
+  .l4-wrap { display: flex; align-items: center; gap: 14px; }
+  .l4-orb {
+    width: 58px; height: 58px; position: relative; flex-shrink: 0;
+  }
+  .l4-core {
+    position: absolute; inset: 50%; transform: translate(-50%,-50%);
+    width: 28px; height: 28px;
+    background: radial-gradient(circle at 35% 35%, #fff 0%, #4f8eff 40%, #6b3ff7 100%);
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(79,142,255,.8);
+  }
+  .l4-ring {
+    position: absolute; inset: 0;
+    border: 1.5px solid transparent;
+    border-top-color: #4f8eff; border-bottom-color: rgba(79,142,255,.2);
+    border-radius: 50%;
+    animation: orbit 2s linear infinite;
+  }
+  .l4-ring2 {
+    position: absolute; inset: 6px;
+    border: 1px solid transparent;
+    border-right-color: #a855f7; border-left-color: rgba(168,85,247,.15);
+    border-radius: 50%;
+    animation: orbit 3s linear infinite reverse;
+  }
+  @keyframes orbit { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+  .l4-text-group { display: flex; flex-direction: column; gap: 1px; }
+  .l4-name {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 24px;
+    letter-spacing: -.5px; color: #fff; line-height: 1;
+  }
+  .l4-sub { font-size: 11px; color: #4a6090; font-weight: 500; letter-spacing: .08em; }
+
+  /* ───── LOGO 5 — MINIMAL MONO ───── */
+  .l5-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .l5-icon {
+    width: 60px; height: 60px;
+    border: 2px solid #4f8eff;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    background: transparent;
+  }
+  .l5-inner {
+    font-size: 28px; line-height: 1;
+    background: linear-gradient(135deg, #4f8eff, #c084fc);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .l5-corner {
+    position: absolute;
+    width: 6px; height: 6px;
+    background: #4f8eff;
+    border-radius: 1px;
+  }
+  .l5-corner.tl { top: -3px; left: -3px; }
+  .l5-corner.tr { top: -3px; right: -3px; }
+  .l5-corner.bl { bottom: -3px; left: -3px; }
+  .l5-corner.br { bottom: -3px; right: -3px; }
+  .l5-text {
+    font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase; color: #c0cbdd;
+  }
+  .l5-line {
+    width: 40px; height: 1.5px;
+    background: linear-gradient(90deg, transparent, #4f8eff, transparent);
+  }
+
+  /* ───── LOGO 6 — GLITCH BOLD ───── */
+  .l6-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .l6-spark-row { display: flex; align-items: center; gap: 8px; }
+  .l6-dot { width: 8px; height: 8px; border-radius: 50%; background: #4f8eff; animation: blink6 1.4s infinite; }
+  .l6-dot:nth-child(2) { background: #a855f7; animation-delay: .3s; }
+  .l6-dot:nth-child(3) { background: #4f8eff; animation-delay: .6s; }
+  @keyframes blink6 { 0%,100%{opacity:.3;transform:scale(.7)} 50%{opacity:1;transform:scale(1.2)} }
+  .l6-title {
+    font-family: 'Syne', sans-serif; font-size: 38px; font-weight: 800;
+    color: #fff; letter-spacing: -2px; line-height: .9;
+    position: relative;
+  }
+  .l6-title::before {
+    content: attr(data-text);
+    position: absolute; left: 2px; top: 0;
+    background: linear-gradient(135deg, #4f8eff, #c084fc);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    clip-path: polygon(0 30%, 100% 30%, 100% 60%, 0 60%);
+    animation: glitch 4s infinite step-start;
+  }
+  @keyframes glitch {
+    0%,94%,100% { transform: translate(0); opacity: 0; }
+    95% { transform: translate(-3px, 1px); opacity: .8; }
+    97% { transform: translate(3px, -1px); opacity: .6; }
+    99% { transform: translate(-2px); opacity: .8; }
+  }
+  .l6-sub {
+    font-size: 10px; letter-spacing: .22em; text-transform: uppercase;
+    color: #3a4a6a; font-weight: 600;
+  }
+
+  /* ─── BG NOISE ─── */
+  .card-preview::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none; opacity: .6;
+  }
+
+  /* BG per card */
+  .bg-1 { background: radial-gradient(ellipse at 50% 60%, rgba(79,142,255,.08) 0%, transparent 70%); }
+  .bg-2 { background: radial-gradient(ellipse at 50% 50%, rgba(168,85,247,.07) 0%, transparent 65%); }
+  .bg-3 { background: radial-gradient(ellipse at 50% 50%, rgba(79,142,255,.06) 0%, transparent 60%); }
+  .bg-4 { background: radial-gradient(ellipse at 30% 50%, rgba(79,142,255,.07) 0%, transparent 60%); }
+  .bg-5 { background: radial-gradient(ellipse at 50% 50%, rgba(79,142,255,.05) 0%, transparent 60%); }
+  .bg-6 { background: radial-gradient(ellipse at 50% 40%, rgba(168,85,247,.08) 0%, transparent 65%); }
+
+  /* Download area */
+  .actions { max-width: 960px; margin: 32px auto 0; text-align: center; }
+  .dl-btn {
+    background: linear-gradient(135deg, #4f8eff, #7c5df9);
+    border: none; border-radius: 12px;
+    padding: 12px 28px; color: white; font-size: 14px; font-weight: 600;
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    box-shadow: 0 4px 20px rgba(79,142,255,.3); transition: .2s;
+  }
+  .dl-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(79,142,255,.4); }
+
+  /* selected badge */
+  .selected-badge {
+    display: none; position: absolute; top: 10px; right: 10px;
+    background: #4f8eff; color: white; font-size: 10px; font-weight: 700;
+    border-radius: 6px; padding: 3px 8px; letter-spacing: .05em;
+    text-transform: uppercase;
+  }
+  .card.selected .selected-badge { display: block; }
+
+  .hint { text-align: center; font-size: 11.5px; color: #3a4256; margin-top: 16px; }
+</style>
+</head>
+<body>
+
+<h1>✦ Chat AI — Logo Concepts</h1>
+
+<div class="grid">
+
+  <!-- LOGO 1 — SPARK MARK -->
+  <div class="card" onclick="pick(this)">
+    <div class="card-preview bg-1">
+      <div class="l1-wrap">
+        <div class="l1-icon">✦</div>
+        <div class="l1-text">CHAT<span class="l1-dot">.</span>AI</div>
+        <div class="l1-sub">Powered by Gemini</div>
+      </div>
+    </div>
+    <span class="selected-badge">✓ Dipilih</span>
+    <div class="card-label">
+      <span class="card-name">01 — Spark Mark</span>
+      <button class="card-pick">Pilih ini</button>
+    </div>
+  </div>
+
+  <!-- LOGO 2 — WORDMARK SLASH -->
+  <div class="card" onclick="pick(this)">
+    <div class="card-preview bg-2">
+      <div class="l2-wrap">
+        <div class="l2-main">CHAT<span class="l2-slash">/</span>AI</div>
+        <div class="l2-badge">Multi-Model Assistant</div>
+      </div>
+    </div>
+    <span class="selected-badge">✓ Dipilih</span>
+    <div class="card-label">
+      <span class="card-name">02 — Wordmark Slash</span>
+      <button class="card-pick">Pilih ini</button>
+    </div>
+  </div>
+
+  <!-- LOGO 3 — HEX CIRCUIT -->
+  <div class="card" onclick="pick(this)">
+    <div class="card-preview bg-3">
+      <div class="l3-wrap">
+        <div class="l3-hex-wrap">
+          <svg class="l3-hex" viewBox="0 0 68 68" fill="none">
+            <polygon points="34,4 62,19 62,49 34,64 6,49 6,19"
+              fill="none" stroke="url(#hg)" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <polygon points="34,12 56,24 56,44 34,56 12,44 12,24"
+              fill="rgba(79,142,255,0.06)" stroke="url(#hg2)" stroke-width="1"/>
+            <defs>
+              <linearGradient id="hg" x1="0" y1="0" x2="68" y2="68" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#4f8eff"/>
+                <stop offset="100%" stop-color="#a855f7"/>
+              </linearGradient>
+              <linearGradient id="hg2" x1="0" y1="0" x2="68" y2="68" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#4f8eff" stop-opacity=".4"/>
+                <stop offset="100%" stop-color="#a855f7" stop-opacity=".2"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="l3-spark">✦</div>
+        </div>
+        <div class="l3-text">CHAT<span class="l3-ai">AI</span></div>
+      </div>
+    </div>
+    <span class="selected-badge">✓ Dipilih</span>
+    <div class="card-label">
+      <span class="card-name">03 — Hex Circuit</span>
+      <button class="card-pick">Pilih ini</button>
+    </div>
+  </div>
+
+  <!-- LOGO 4 — ORBITAL -->
+  <div class="card" onclick="pick(this)">
+    <div class="card-preview bg-4">
+      <div class="l4-wrap">
+        <div class="l4-orb">
+          <div class="l4-core"></div>
+          <div class="l4-ring"></div>
+          <div class="l4-ring2"></div>
+        </div>
+        <div class="l4-text-group">
+          <div class="l4-name">ChatAI</div>
+          <div class="l4-sub">Your AI Assistant</div>
+        </div>
+      </div>
+    </div>
+    <span class="selected-badge">✓ Dipilih</span>
+    <div class="card-label">
+      <span class="card-name">04 — Orbital</span>
+      <button class="card-pick">Pilih ini</button>
+    </div>
+  </div>
+
+  <!-- LOGO 5 — MINIMAL MONO -->
+  <div class="card" onclick="pick(this)">
+    <div class="card-preview bg-5">
+      <div class="l5-wrap">
+        <div class="l5-icon">
+          <div class="l5-inner">✦</div>
+          <div class="l5-corner tl"></div>
+          <div class="l5-corner tr"></div>
+          <div class="l5-corner bl"></div>
+          <div class="l5-corner br"></div>
+        </div>
+        <div class="l5-line"></div>
+        <div class="l5-text">Chat AI</div>
+      </div>
+    </div>
+    <span class="selected-badge">✓ Dipilih</span>
+    <div class="card-label">
+      <span class="card-name">05 — Minimal Mono</span>
+      <button class="card-pick">Pilih ini</button>
+    </div>
+  </div>
+
+  <!-- LOGO 6 — GLITCH BOLD -->
+  <div class="card" onclick="pick(this)">
+    <div class="card-preview bg-6">
+      <div class="l6-wrap">
+        <div class="l6-spark-row">
+          <div class="l6-dot"></div><div class="l6-dot"></div><div class="l6-dot"></div>
+        </div>
+        <div class="l6-title" data-text="ChatAI">ChatAI</div>
+        <div class="l6-sub">Multi · Model · Assistant</div>
+      </div>
+    </div>
+    <span class="selected-badge">✓ Dipilih</span>
+    <div class="card-label">
+      <span class="card-name">06 — Glitch Bold</span>
+      <button class="card-pick">Pilih ini</button>
+    </div>
+  </div>
+
+</div>
+
+<p class="hint">Klik kartu untuk pilih, lalu kasih tau gw mau yang mana — nanti gw export jadi SVG + integrate ke app</p>
+
+<script>
+  function pick(card) {
+    document.querySelectorAll('.card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    const name = card.querySelector('.card-name').textContent;
+    // flash
+    card.style.transition = 'none';
+    card.style.borderColor = '#4f8eff';
+    setTimeout(() => card.style.transition = '', 50);
+  }
+</script>
+</body>
+</html>
